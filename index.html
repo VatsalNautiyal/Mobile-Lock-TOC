@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFlow | Automata Lock Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">⌑</div>
+                <div>
+                    <h1>SecureFlow</h1>
+                    <p>AUTOMATA BASED AUTHENTICATION</p>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <span class="live-dot"></span>
+                SYSTEM SIMULATION
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-layout">
+
+            <!-- PHONE -->
+            <section class="phone-section">
+
+                <div class="section-heading">
+                    <span class="eyebrow">INTERACTIVE SIMULATION</span>
+                    <h2>Pattern Authentication</h2>
+                    <p>Draw a pattern on the grid to authenticate access.</p>
+                </div>
+
+                <div class="phone">
+                    <div class="phone-inner">
+
+                        <div class="phone-status">
+                            <span id="clock">10:08</span>
+                            <span>● ● ● &nbsp; ▰</span>
+                        </div>
+
+                        <div class="phone-screen-content">
+
+                            <div class="screen-icon" id="lockIcon">
+                                <span id="lockSymbol">⌑</span>
+                            </div>
+
+                            <div class="screen-title" id="lockTitle">
+                                Welcome Back
+                            </div>
+
+                            <div class="screen-message" id="statusMessage">
+                                Draw your unlock pattern
+                            </div>
+
+                            <div class="pattern-area" id="patternArea">
+                                <svg id="patternLines"></svg>
+
+                                <div class="pattern-grid" id="patternGrid">
+                                    <button class="dot" data-node="1" aria-label="Dot 1"></button>
+                                    <button class="dot" data-node="2" aria-label="Dot 2"></button>
+                                    <button class="dot" data-node="3" aria-label="Dot 3"></button>
+                                    <button class="dot" data-node="4" aria-label="Dot 4"></button>
+                                    <button class="dot" data-node="5" aria-label="Dot 5"></button>
+                                    <button class="dot" data-node="6" aria-label="Dot 6"></button>
+                                    <button class="dot" data-node="7" aria-label="Dot 7"></button>
+                                    <button class="dot" data-node="8" aria-label="Dot 8"></button>
+                                    <button class="dot" data-node="9" aria-label="Dot 9"></button>
+                                </div>
+                            </div>
+
+                            <div class="attempt-box">
+                                <div class="attempt-label">
+                                    <span>ATTEMPTS REMAINING</span>
+                                    <span id="attemptCount">3 / 3</span>
+                                </div>
+
+                                <div class="attempt-bars">
+                                    <span class="attempt-bar active"></span>
+                                    <span class="attempt-bar active"></span>
+                                    <span class="attempt-bar active"></span>
+                                </div>
+                            </div>
+
+                            <button class="reset-button" id="resetButton">
+                                <span>↻</span> Reset Pattern
+                            </button>
+
+                            <div class="phone-footer">
+                                <span class="footer-dot"></span>
+                                SECURE AUTHENTICATION SYSTEM
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="phone-caption">
+                    <span class="caption-icon">i</span>
+                    Interactive DFA pattern verification simulator
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL -->
+            <section class="dashboard">
+
+                <!-- STATUS -->
+                <div class="card status-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">SYSTEM STATUS</span>
+                            <h3>Authentication Monitor</h3>
+                        </div>
+                        <span class="status-pill" id="systemStatus">
+                            <span class="live-dot"></span>
+                            LOCKED
+                        </span>
+                    </div>
+
+                    <div class="status-content">
+                        <div class="status-item">
+                            <span class="status-label">Current State</span>
+                            <span class="status-value state-highlight" id="currentState">q0</span>
+                        </div>
+
+                        <div class="status-item">
+                            <span class="status-label">Input Processed</span>
+                            <span class="status-value" id="inputProcessed">0 symbols</span>
+                        </div>
+
+                        <div class="status-item">
+                            <span class="status-label">Authentication</span>
+                            <span class="status-value" id="authStatus">Awaiting Input</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DFA -->
+                <div class="card automata-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">THEORY OF COMPUTATION</span>
+                            <h3>DFA State Machine</h3>
+                        </div>
+                        <span class="mini-tag">5 STATES</span>
+                    </div>
+
+                    <p class="card-description">
+                        The automaton processes the input sequence through
+                        states. The final state determines acceptance.
+                    </p>
+
+                    <div class="state-machine">
+                        <div class="state-node current" id="q0">
+                            <span>q0</span>
+                            <small>START</small>
+                        </div>
+
+                        <div class="transition">
+                            <span>1</span>
+                            <div class="arrow"></div>
+                        </div>
+
+                        <div class="state-node" id="q1">
+                            <span>q1</span>
+                        </div>
+
+                        <div class="transition">
+                            <span>5</span>
+                            <div class="arrow"></div>
+                        </div>
+
+                        <div class="state-node" id="q2">
+                            <span>q2</span>
+                        </div>
+
+                        <div class="transition">
+                            <span>9</span>
+                            <div class="arrow"></div>
+                        </div>
+
+                        <div class="state-node" id="q3">
+                            <span>q3</span>
+                        </div>
+
+                        <div class="transition">
+                            <span>6</span>
+                            <div class="arrow"></div>
+                        </div>
+
+                        <div class="state-node final-state" id="q4">
+                            <span>q4</span>
+                            <small>FINAL</small>
+                        </div>
+                    </div>
+
+                    <div class="state-legend">
+                        <div>
+                            <span class="legend-circle start-legend"></span>
+                            Initial State
+                        </div>
+
+                        <div>
+                            <span class="legend-circle"></span>
+                            Intermediate State
+                        </div>
+
+                        <div>
+                            <span class="legend-circle final-legend"></span>
+                            Accepting State
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INPUT -->
+                <div class="card input-card">
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">INPUT TRACKER</span>
+                            <h3>Pattern Sequence</h3>
+                        </div>
+                    </div>
+
+                    <div class="sequence-box">
+                        <div class="sequence-label">ENTERED SEQUENCE</div>
+                        <div class="sequence" id="sequenceDisplay">
+                            <span class="placeholder">Waiting for input...</span>
+                        </div>
+                    </div>
+
+                    <div class="sequence-box expected-box">
+                        <div class="sequence-label">EXPECTED SEQUENCE</div>
+                        <div class="sequence">
+                            <span class="sequence-number">1</span>
+                            <span class="sequence-arrow">→</span>
+                            <span class="sequence-number">5</span>
+                            <span class="sequence-arrow">→</span>
+                            <span class="sequence-number">9</span>
+                            <span class="sequence-arrow">→</span>
+                            <span class="sequence-number">6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXPLANATION -->
+                <div class="card theory-card">
+                    <span class="eyebrow">AUTOMATA MODEL</span>
+                    <h3>How the system works</h3>
+
+                    <p>
+                        A Deterministic Finite Automaton (DFA) is used to
+                        simulate pattern authentication. Every selected dot
+                        represents an input symbol.
+                    </p>
+
+                    <div class="math-model">
+                        <span>M = (Q, Σ, δ, q0, F)</span>
+                    </div>
+
+                    <ul class="theory-list">
+                        <li><b>Q</b> — Set of states</li>
+                        <li><b>Σ</b> — Input alphabet</li>
+                        <li><b>δ</b> — Transition function</li>
+                        <li><b>q0</b> — Initial state</li>
+                        <li><b>F</b> — Accepting state</li>
+                    </ul>
+                </div>
+
+            </section>
+        </main>
+
+        <footer>
+            <span>SECUREFLOW</span>
+            <span>ACADEMIC PROJECT · THEORY OF COMPUTATION</span>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
